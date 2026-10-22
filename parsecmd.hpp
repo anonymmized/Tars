@@ -2,6 +2,7 @@
 
 #include <string>
 #include <optional>
+#include <vector>
 
 enum class Command {
     Start,
@@ -15,4 +16,4 @@ struct ParseInfo {
     std::optional<std::string> targetPath = std::nullopt;
 };
 
-ParseInfo getParseInformation(const std::vector<std::string>& args_v);
+ParseInfo getParsedInformation(const std::vector<std::string>& args_v);
