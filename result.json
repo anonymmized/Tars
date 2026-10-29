@@ -1,0 +1,15 @@
+{
+    ".": [
+        "application.hpp",
+        "result.json",
+        "collect_files",
+        "collect_files.cpp",
+        "parsecmd.hpp",
+        "help_page.hpp",
+        "prog",
+        ".gitignore",
+        "parsecmd.cpp",
+        "application.cpp",
+        "main.cpp"
+    ]
+}
