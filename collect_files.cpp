@@ -9,6 +9,16 @@ struct PassedPath {
     bool recursive = false;
 };
 
+bool isValidPath(const std::filesystem::path& path_to_check) {
+    if (!std::filesystem::is_regular_file(path_to_check)) {
+        throw std::invalid_argument("Target file is not exist");
+    } 
+    if (!std::filesystem::is_directory(path_to_check)) {
+        throw std::invalid_argument("Target directory is no exist");
+    }
+    return true;
+}
+
 PassedPath getAllFilesInPath(const std::filesystem::path path) {
     PassedPath passedPath;
     passedPath.all_data = nlohmann::json::object();
@@ -19,7 +29,8 @@ PassedPath getAllFilesInPath(const std::filesystem::path path) {
         } 
         if (entry->is_regular_file()) {
             const auto directory = entry->path().parent_path().string();
-            const auto filename = entry->path().filename().string().substr(directory.size() - 1);
+            const auto fullpath = entry->path().string();
+            const auto filename = fullpath.substr(fullpath.find_last_of('/') + 1);
             passedPath.all_data[directory].push_back(filename);
         }
     }
