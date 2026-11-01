@@ -1,4 +1,5 @@
 #include "start.hpp"
+#include "collectFiles.hpp"
 
 #include <iostream>
 #include <filesystem>
@@ -18,5 +19,5 @@ void start(const std::optional<std::string> path_str) {
         isValidPath(*path_str);
     }
     std::filesystem::path path_fs = path_str.value_or("/");
-    std::cout << "Good\n";
+    nlohmann::json allData = getAllFilesInPath(path_fs);
 }

@@ -1,7 +1,7 @@
 #include "application.hpp"
 #include "parsecmd.hpp"
 #include "help_page.hpp"
-#include "start.hpp"
+#include "start/start.hpp"
 
 void Application::run() {
    switch (parseInfo.command) {
