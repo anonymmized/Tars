@@ -7,6 +7,7 @@
 
 struct FileInfo {
     std::string name;
+    std::string hash;
     uint32_t mode;
     uint32_t gid;
     uint32_t uid;
@@ -20,3 +21,4 @@ struct FileInfo {
 };
 
 nlohmann::json getAllFilesInPath(const std::filesystem::path path);
+FileInfo getFileInfo(const char* path);
