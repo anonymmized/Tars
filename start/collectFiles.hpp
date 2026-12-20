@@ -1,6 +1,6 @@
 #pragma once
 
-#include "types.hpp"
+#include "../types.hpp"
 
 #include <nlohmann/json.hpp>
 #include <filesystem>

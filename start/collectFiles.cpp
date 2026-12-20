@@ -25,24 +25,20 @@ namespace {
 
     std::array<uint8_t, 32> calcHash(const std::string& input) {
         std::array<uint8_t, 32> hash{};
-        EVP_MD_CTX* mdctx = EVP_MD_CTX_new();
+        std::unique_ptr<EVP_MD_CTX, decltype(&EVP_MD_CTX_free)> mdctx(EVP_MD_CTX_new(), &EVP_MD_CTX_free);
         if (mdctx == nullptr) {
             throw std::runtime_error("Failed to create hash context");
         }
         const EVP_MD* md = EVP_sha256();
-        if (EVP_DigestInit_ex(mdctx, md, nullptr) != 1) {
-            EVP_MD_CTX_free(mdctx); 
+        if (EVP_DigestInit_ex(mdctx.get(), md, nullptr) != 1) {
             throw std::runtime_error("Failed to initialize SHA-256");
         }
-        if (EVP_DigestUpdate(mdctx, input.data(), input.size()) != 1) {
-            EVP_MD_CTX_free(mdctx);
+        if (EVP_DigestUpdate(mdctx.get(), input.data(), input.size()) != 1) {
             throw std::runtime_error("Failed to process data");
         }
-        if (EVP_DigestFinal_ex(mdctx, hash.data(), nullptr) != 1) {
-            EVP_MD_CTX_free(mdctx);
+        if (EVP_DigestFinal_ex(mdctx.get(), hash.data(), nullptr) != 1) {
             throw std::runtime_error("Failed to finalize SHA-256");
         }
-        EVP_MD_CTX_free(mdctx);
         return hash;
     }
         
