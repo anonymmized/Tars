@@ -66,7 +66,7 @@ FileInfo getFileInfo(const char* path) {
     }
 
     FileInfo file;
-    file.name = abs_path;
+    file.name = abs_path.filename();
     file.mode = info.st_mode;
     file.gid = info.st_gid;
     file.uid = info.st_uid;

@@ -1,9 +1,10 @@
 #pragma once
 
-#include "start/collectFiles.hpp"
+#include "../types.hpp"
 
 #include <optional>
 #include <vector>
+#include <filesystem>
 #include <nlohmann/json.hpp>
 
 enum class ChangeType {
@@ -13,9 +14,10 @@ enum class ChangeType {
 };
 
 struct FileChange {
+    std::filesystem::path fullPath;
     ChangeType changeType;
-    std::optional<FileInfo> baseline_snapshot;
-    std::optional<FileInfo> new_snapshot;
+    std::optional<FileInfo> baseline_info;
+    std::optional<FileInfo> new_info;
 };
 
 std::vector<FileChange> compareSnapshots(const nlohmann::json& baselineSnp, const nlohmann::json& newSnp);

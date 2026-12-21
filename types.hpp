@@ -18,4 +18,6 @@ struct FileInfo {
     bool isSymlink() const { return S_ISLNK(mode); }
     bool isRegular() const { return S_ISREG(mode); }
     uint32_t permissions() const { return mode & 07777; }
+
+    bool operator==(const FileInfo&) const = default;
 };
