@@ -25,3 +25,25 @@ jobs:
       
       - name: Static analysis
         run: cppcheck --error-exitcode=1 *.cpp start/*.cpp change_detection/*.cpp
+  sanitizers:
+    runs-on:ubuntu-24.04
+    steps:
+      - name: Get source code
+        uses: actions/checkout@v7
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libssl-dev nlohmann-json3-dev catch2 cppcheck
+
+      - name: Sanitizers prebuild
+        run: |
+          cmake -S . -B build-sanitizers -DBUILD_TESTING=ON \
+          -DCMAKE_CXX_FLAGS="-fsanitize=address,undefined -fno-omit-frame-pointer" \
+          -DCMAKE_EXE_LINKER_FLAGS="-fsanitize=address,undefined"
+      
+      - name: Sanitizers building
+        run: cmake --build build-sanitizers 
+
+      - name: Run tests
+        run: ctest --test-dir build-sanitizers --output-on-failure
