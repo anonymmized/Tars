@@ -4,7 +4,7 @@ on: [push, pull_request]
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - name: Get source code
         uses: actions/checkout@v7
@@ -12,7 +12,7 @@ jobs:
       - name: Install dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y libssl-dev nlohmann-json3-dev catch2
+          sudo apt-get install -y libssl-dev nlohmann-json3-dev catch2 cppcheck
 
       - name: Prebuild project
         run: cmake -S . -B build -DBUILD_TESTING=ON
@@ -22,4 +22,6 @@ jobs:
 
       - name: Run tests
         run: ctest --test-dir build --output-on-failure
-        
+      
+      - name: Static analysis
+        run: cppcheck --error-exitcode=1 *.cpp start/*.cpp change_detection/*.cpp
