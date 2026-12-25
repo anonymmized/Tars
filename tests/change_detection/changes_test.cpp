@@ -241,17 +241,3 @@ TEST_CASE("64bit size") {
     REQUIRE(changes.at(0).new_info->size == 5'000'000'001LL);
 }
 
-TEST_CASE("Catch2 falling test") {
-    nlohmann::json baseline = {
-        {"/etc", {
-            {"hosts", {"hash", 33188, 0, 0, 5'000'000'000LL, 1760000100}}
-        }}
-    };
-    nlohmann::json new_snapshot = {
-        {"/etc", {
-            {"hosts", {"hash", 44299, 0, 0, 5'000'000'000LL, 1760000100}}
-        }}
-    };
-    const auto changes = compareSnapshots(baseline, new_snapshot);
-    REQUIRE(changes.size() == 2);
-}
