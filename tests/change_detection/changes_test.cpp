@@ -241,3 +241,11 @@ TEST_CASE("64bit size") {
     REQUIRE(changes.at(0).new_info->size == 5'000'000'001LL);
 }
 
+#if defined(__SANITIZE_ADDRESS__)
+TEST_CASE("Temporary ASan failure") {
+    int* data = new int[1];
+    volatile int index = 1;
+    data[index] = 42;
+    delete[] data;
+}
+#endif
