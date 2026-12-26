@@ -241,8 +241,9 @@ TEST_CASE("64bit size") {
     REQUIRE(changes.at(0).baseline_info->size == 5'000'000'000LL);
     REQUIRE(changes.at(0).new_info->size == 5'000'000'001LL);
 }
-
-TEST_CASE("Int overflow") {
-    volatile int overflow_number = std::numeric_limit<int>::max();
-    overflow_number += 1;
-}
+#if defined(__SANITIZE_ADDRESS__) 
+    TEST_CASE("Int overflow") {
+        volatile int overflow_number = std::numeric_limits<int>::max();
+        overflow_number += 1;
+    }
+#endif
