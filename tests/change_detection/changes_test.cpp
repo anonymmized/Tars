@@ -240,4 +240,3 @@ TEST_CASE("64bit size") {
     REQUIRE(changes.at(0).baseline_info->size == 5'000'000'000LL);
     REQUIRE(changes.at(0).new_info->size == 5'000'000'001LL);
 }
-
